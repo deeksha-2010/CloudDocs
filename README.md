@@ -40,3 +40,22 @@ Maximum upload size: 10 MB.
 
 ## Storage
 Documents are currently stored locally in the uploads folder.
+## Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Registration Page
+![Registration Page](screenshots/register.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### My Documents
+![My Documents](screenshots/documents.png)
+
+### Document Preview
+![Document Preview](screenshots/preview.png)
