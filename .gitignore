@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+database.db
+database_backup.db
+app_backup.py
+uploads/*
+!uploads/.gitkeep
+instance/
+.DS_Store

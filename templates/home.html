@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CloudDocs | Home</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #24345b;
+    background: #f2f5ff;
+}
+
+nav {
+    background: linear-gradient(90deg, #123d9b, #713bc6);
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+.hero {
+    min-height: 480px;
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(-45deg,
+        #09245f, #1558bd, #6636bc, #087da9);
+    background-size: 400% 400%;
+    animation: backgroundMove 12s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.float-item {
+    position: absolute;
+    pointer-events: none;
+    animation: floatAround 8s ease-in-out infinite alternate;
+    opacity: .75;
+}
+
+.cloud {
+    font-size: 75px;
+}
+
+.paper {
+    font-size: 45px;
+}
+
+.cloud-one {
+    top: 15%;
+    left: 8%;
+}
+
+.cloud-two {
+    bottom: 10%;
+    right: 9%;
+    animation-duration: 11s;
+}
+
+.paper-one {
+    top: 20%;
+    right: 18%;
+}
+
+.paper-two {
+    bottom: 15%;
+    left: 15%;
+    animation-duration: 10s;
+}
+
+@keyframes floatAround {
+    from { transform: translate(0, 0) rotate(-8deg); }
+    to { transform: translate(25px, -30px) rotate(8deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 8px;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.login-btn {
+    background: white;
+    color: #344fbd;
+}
+
+.register-btn {
+    background: #a34cff;
+    color: white;
+}
+
+.features {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.features h2 {
+    color: #354eb8;
+    font-size: 30px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(40,50,90,.08);
+}
+
+.feature-card .icon {
+    font-size: 42px;
+}
+
+.feature-card h3 {
+    color: #4056c8;
+}
+
+.feature-card p {
+    color: #68738b;
+    line-height: 1.6;
+}
+
+footer {
+    background: #172b5d;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media (max-width: 700px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        padding: 18px 5%;
+    }
+
+    .cloud {
+        font-size: 45px;
+    }
+
+    .paper {
+        font-size: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">☁ CloudDocs</div>
+
+    <div>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="float-item cloud cloud-one">☁️</div>
+    <div class="float-item cloud cloud-two">☁️</div>
+    <div class="float-item paper paper-one">📄</div>
+    <div class="float-item paper paper-two">📃</div>
+
+    <div class="hero-content">
+
+        <h1>Your Documents, One Cloud</h1>
+
+        <p>
+            Welcome to CloudDocs — a student document
+            management system designed to help you
+            upload, store, access and manage your
+            academic documents in one place.
+        </p>
+
+        <div class="buttons">
+            <a class="btn login-btn"
+               href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a class="btn register-btn"
+               href="{{ url_for('register') }}">
+                Get Started
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>Why Choose CloudDocs?</h2>
+
+    <p>Simple and convenient document management.</p>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="icon">📤</div>
+            <h3>Easy Upload</h3>
+            <p>
+                Upload your academic documents
+                through a simple interface.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">📁</div>
+            <h3>Document Management</h3>
+            <p>
+                View, download and delete
+                your uploaded documents.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="icon">🔐</div>
+            <h3>Student Login</h3>
+            <p>
+                Access your personal dashboard
+                using your registered account.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 CloudDocs | Student Document Management System
+</footer>
+
+</body>
+</html>

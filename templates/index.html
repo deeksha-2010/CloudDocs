@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudDocs | Student Document Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5ff;
+            color: #26324a;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #4056d6;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+            color: #4056d6;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(120deg, #4056d6, #8750d5);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: white;
+            color: #4056d6;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 8px;
+        }
+
+        .btn:hover {
+            background: #e9eaff;
+        }
+
+        .features {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            color: #4056d6;
+            margin-bottom: 35px;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(40, 50, 90, 0.08);
+        }
+
+        .card h3 {
+            color: #4056d6;
+            margin: 15px 0;
+        }
+
+        .card p {
+            color: #68738a;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            background: #26324a;
+            color: white;
+            padding: 22px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">☁ CloudDocs</div>
+
+        <div>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Your Documents, One Secure Place</h1>
+
+        <p>
+            Welcome to CloudDocs – a student document management system.
+            Upload, download and manage your academic documents easily.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="btn">
+            Get Started
+        </a>
+
+        <a href="{{ url_for('login') }}" class="btn">
+            Student Login
+        </a>
+    </section>
+
+    <section class="features">
+        <h2>Our Features</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div style="font-size:40px;">📤</div>
+                <h3>Upload Documents</h3>
+                <p>Upload your academic documents in supported formats.</p>
+            </div>
+
+            <div class="card">
+                <div style="font-size:40px;">📥</div>
+                <h3>Download Documents</h3>
+                <p>Access and download your uploaded documents whenever needed.</p>
+            </div>
+
+            <div class="card">
+                <div style="font-size:40px;">🔒</div>
+                <h3>Student Security</h3>
+                <p>Student accounts use password hashing for safer login.</p>
+            </div>
+
+            <div class="card">
+                <div style="font-size:40px;">📁</div>
+                <h3>Easy Management</h3>
+                <p>View and delete your academic documents from one dashboard.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        © 2026 CloudDocs | Student Document Management System
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudDocs Login</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(120deg, #06194e, #0756b5, #5425a5);
+    background-size: 300% 300%;
+    animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glowing background trails */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 130%;
+    height: 180px;
+    left: -15%;
+    border: 3px solid rgba(60, 210, 255, 0.55);
+    border-color: rgba(60,210,255,.7) transparent transparent transparent;
+    border-radius: 50%;
+    transform: rotate(-10deg);
+    animation: trailMove 8s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+body::before {
+    top: 28%;
+}
+
+body::after {
+    bottom: 5%;
+    border-color: transparent transparent rgba(180,90,255,.7) transparent;
+    animation-delay: -4s;
+}
+
+@keyframes trailMove {
+    from { transform: translateX(-35px) rotate(-10deg); }
+    to { transform: translateX(35px) rotate(5deg); }
+}
+
+/* Floating cloud and paper decorations */
+
+.float-item {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 0 12px rgba(90,200,255,.7));
+    animation: floatAround 9s ease-in-out infinite alternate;
+}
+
+.cloud {
+    font-size: 95px;
+}
+
+.paper {
+    font-size: 58px;
+}
+
+.cloud-one {
+    top: 15%;
+    left: 8%;
+    animation-duration: 8s;
+}
+
+.cloud-two {
+    bottom: 13%;
+    right: 7%;
+    font-size: 75px;
+    animation-duration: 11s;
+}
+
+.paper-one {
+    top: 18%;
+    right: 15%;
+    animation-duration: 7s;
+}
+
+.paper-two {
+    bottom: 20%;
+    left: 12%;
+    animation-duration: 10s;
+}
+
+.paper-three {
+    top: 48%;
+    right: 5%;
+    animation-duration: 8s;
+}
+
+.paper-four {
+    bottom: 8%;
+    left: 43%;
+    animation-duration: 12s;
+}
+
+@keyframes floatAround {
+    0% {
+        transform: translate(0, 0) rotate(-10deg);
+    }
+    50% {
+        transform: translate(25px, -35px) rotate(8deg);
+    }
+    100% {
+        transform: translate(-15px, 20px) rotate(-5deg);
+    }
+}
+
+/* Login card */
+
+.login-card {
+    position: relative;
+    z-index: 5;
+    width: 90%;
+    max-width: 420px;
+    padding: 38px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.94);
+    box-shadow: 0 15px 50px rgba(0,0,0,.3);
+    text-align: center;
+}
+
+.logo {
+    color: #2458c5;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+h1 {
+    color: #14265b;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #68738b;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #d5ddec;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #526be0;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(90deg,#0878ed,#8439e7);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+.register {
+    margin-top: 22px;
+    color: #68738b;
+}
+
+.register a {
+    color: #4058ce;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.message {
+    color: #b42335;
+}
+
+@media (max-width: 600px) {
+    .cloud { font-size: 55px; }
+    .paper { font-size: 35px; }
+    .login-card { padding: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Moving decorations -->
+<div class="float-item cloud cloud-one">☁️</div>
+<div class="float-item cloud cloud-two">☁️</div>
+
+<div class="float-item paper paper-one">📄</div>
+<div class="float-item paper paper-two">📃</div>
+<div class="float-item paper paper-three">📄</div>
+<div class="float-item paper paper-four">📃</div>
+
+<!-- Login card -->
+<div class="login-card">
+
+    <div class="logo">☁ CloudDocs</div>
+
+    <h1>Welcome Back!</h1>
+
+    <p class="subtitle">
+        Sign in to access your academic documents
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form action="{{ url_for('login') }}" method="POST">
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+        >
+
+        <button type="submit">Login →</button>
+
+    </form>
+
+    <p class="register">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Register Here</a>
+    </p>
+
+</div>
+
+</body>
+</html>
